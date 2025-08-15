@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:vm="clr-namespace:DemoAvaloniaNumericUpDownBug.ViewModels"
+			 xmlns:local="clr-namespace:DemoAvaloniaNumericUpDownBug.Converters"
+			 x:Class="DemoAvaloniaNumericUpDownBug.Views.ReproView"
+			 x:DataType="vm:ReproViewModel"
+			 >
+
+	<UserControl.DataContext>
+		<vm:ReproViewModel />
+	</UserControl.DataContext>
+
+	<StackPanel Margin="20" Spacing="8">
+		<!-- Case 1: default binding (most noisy) -->
+		<NumericUpDown
+			Value="{Binding Units}"
+			Minimum="0" Maximum="10000000"
+			FormatString="###,###,##0" />
+
+		<!-- Case 2: mitigate transient editing by delaying updates -->
+		<NumericUpDown
+			Value="{Binding Units, UpdateSourceTrigger=LostFocus}"
+			Minimum="0" Maximum="10000000"
+			FormatString="###,###,##0" />
+
+		<!-- Case 3: add TargetNullValue/FallbackValue to avoid null -->
+		<NumericUpDown
+			Value="{Binding Units, UpdateSourceTrigger=LostFocus, TargetNullValue=0, FallbackValue=0}"
+			Minimum="0" Maximum="10000000"
+			FormatString="###,###,##0" />
+	</StackPanel>
+</UserControl>
